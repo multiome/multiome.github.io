@@ -1,0 +1,72 @@
+{
+  "format": "rx-profile",
+  "version": 1,
+  "id": "data",
+  "description": "Graphic data: rx-graphic-editor with this profile (docs/profiles.md in rx-graphic-editor). Paths are read against this file — the repo's root, or its web/ copy.",
+  "appId": "rx-graphic-data",
+  "metaPrefix": "rgd",
+  "appTitle": "Graphic data",
+  "defaultTitle": "Graphic Data",
+  "boot": {
+    "showFeatureTabs": true,
+    "interleaveLayers": true
+  },
+  "stores": [
+    {
+      "id": "data",
+      "namespace": "data",
+      "name": "Data figures (nx-store-data)",
+      "tag": "data",
+      "color": "#059669",
+      "at": [
+        "node_modules/@nx/store-data/index.json",
+        "store-data/index.json"
+      ]
+    },
+    {
+      "id": "data-store",
+      "namespace": "data-store",
+      "name": "Data features (rx-data-store)",
+      "tag": "features",
+      "color": "#0891b2",
+      "at": [
+        "../rx-data-store/index.json",
+        "store-data-store/index.json"
+      ]
+    }
+  ],
+  "install": [
+    "data-store/channels",
+    "data-store/variables",
+    "data-store/datasets",
+    "data/data-chart",
+    "data/data-table",
+    "data/variable-text",
+    "data/cube",
+    "data/controls",
+    "data/data-links",
+    "data/layer-switch",
+    "data/app-starter",
+    "data/app-for-data",
+    "data/plot",
+    "data/charts",
+    "data/dotplot",
+    "data/cellome",
+    "data/data-session",
+    "data/genome-track",
+    "data/gene-wall"
+  ],
+  "offer": [
+    "data-store/channels",
+    "data-store/variables",
+    "data-store/datasets",
+    "data/cellome",
+    "data/data-session",
+    "data/dotplot",
+    "data/genome-track",
+    "data/gene-wall",
+    "data/cube",
+    "data/app-starter",
+    "data/app-for-data"
+  ]
+}

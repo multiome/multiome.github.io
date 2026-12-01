@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps for data</title>
+<meta name="description" content="Interactive pages made from a table — explore the example, then bring your own CSV. It is made again in your browser; nothing is uploaded.">
+<meta property="og:title" content="Apps for data">
+<meta property="og:description" content="Seattle weather, 2012–2015: over time, through the year, year by year — and the same page from your own dated table.">
+<meta property="og:image" content="img/year-by-year.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M7 23V15M13 23V9M19 23V13M25 23V6' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+<style>
+:root {
+  --bg: #f7f6f2; --paper: #ffffff; --ink: #14181f; --muted: #535b67; --faint: #8a919c; --line: #e3e1da;
+  --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #e2f1ef; --shadow: 0 1px 2px rgba(20,24,31,.05), 0 8px 28px rgba(20,24,31,.07);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --paper: #181c22; --ink: #e9ecef; --muted: #a8b0ba; --faint: #737c87; --line: #2a3038;
+    --accent: #2bb3a5; --accent-ink: #06201d; --accent-soft: #15302d; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --paper: #181c22; --ink: #e9ecef; --muted: #a8b0ba; --faint: #737c87; --line: #2a3038;
+  --accent: #2bb3a5; --accent-ink: #06201d; --accent-soft: #15302d; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+header.wrap { padding-top: 56px; padding-bottom: 28px; }
+.mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; letter-spacing: .02em; color: var(--muted); font-size: 14px; text-transform: lowercase; }
+.mark svg { width: 22px; height: 22px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0 14px; }
+.lede { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0; }
+
+.app { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; margin: 12px 0 40px; }
+.shot { position: relative; background: #fff; border-bottom: 1px solid var(--line); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1125 / 895; object-fit: cover; object-position: top left; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 14px 20px 0; }
+.tabs button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent-soft); border-color: transparent; color: var(--ink); font-weight: 600; }
+.tabs button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; padding: 22px 20px 26px; }
+.body h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+.body p { margin: 0 0 12px; color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 18px; padding: 0; list-style: none; font-size: 14px; color: var(--faint); }
+.facts b { color: var(--ink); font-weight: 650; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 650; }
+.btn:hover { filter: brightness(1.06); }
+.yours { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; align-self: start; }
+.yours h3 { margin: 0 0 6px; font-size: 16px; }
+.yours p { font-size: 15px; margin: 0 0 10px; }
+.yours ul { margin: 0 0 10px; padding-left: 18px; font-size: 14px; color: var(--muted); }
+.yours code { font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
+
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 48px; padding: 0; list-style: none; counter-reset: s; }
+.how li { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; counter-increment: s; }
+.how li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.how b { display: block; margin-bottom: 2px; }
+.how span { color: var(--muted); font-size: 15px; }
+h2.sec { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin: 0 0 14px; font-weight: 650; }
+footer.wrap { border-top: 1px solid var(--line); padding-top: 22px; padding-bottom: 40px; color: var(--faint); font-size: 14px; }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 760px) {
+  header.wrap { padding-top: 36px; padding-bottom: 20px; }
+  .lede { font-size: 17px; }
+  .body { grid-template-columns: 1fr; gap: 18px; padding: 18px 16px 22px; }
+  .tabs { padding: 12px 16px 0; }
+  .how { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".14"/><path d="M7 23V15M13 23V9M19 23V13M25 23V6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>multiome</span>
+  <h1>Apps for data</h1>
+  <p class="lede">Interactive pages made from a table. Each is made for a <em>kind</em> of table, not just one: explore the example, then bring your own CSV and the page is made again from it — in your browser, with nothing uploaded.</p>
+</header>
+
+<main class="wrap">
+  <h2 class="sec">Values over time</h2>
+  <article class="app">
+    <div class="tabs" role="tablist" aria-label="The app's views">
+      <button role="tab" aria-selected="true" data-img="img/over-time.webp" data-alt="Over time: daily rain, highs, lows and wind on a time axis, 2012 to 2015">Over time</button>
+      <button role="tab" aria-selected="false" data-img="img/through-the-year.webp" data-alt="Through the year: each measure by month as box plots, and the kinds of days by month">Through the year</button>
+      <button role="tab" aria-selected="false" data-img="img/year-by-year.webp" data-alt="Year by year: heat maps of month by year, each year's highs as a line, the kinds of days by year">Year by year</button>
+    </div>
+    <a class="shot" href="seattle-weather/" style="display:block;margin-top:14px">
+      <img id="shot" src="img/over-time.webp" width="1125" height="895" alt="Over time: daily rain, highs, lows and wind on a time axis, 2012 to 2015">
+    </a>
+    <div class="body">
+      <div>
+        <h2>Seattle weather, 2012–2015</h2>
+        <p>Four years of Seattle’s daily weather — rain, highs, lows and wind, and what kind of day it was. Three views behind one dropdown, every chart linked: pick a stretch of days in one chart and every view shows them.</p>
+        <ul class="facts"><li><b>1,461</b> days</li><li><b>4</b> measures</li><li><b>3</b> views</li><li><b>2 MB</b>, works offline once loaded</li></ul>
+        <a class="btn" href="seattle-weather/">Open the app <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="yours">
+        <h3>Use your own data</h3>
+        <p>In the app, press <b>Use your data…</b> and drop a CSV with:</p>
+        <ul>
+          <li>a date column — <code>2023-01-31</code>, <code>01/31/2023</code>, with or without a time</li>
+          <li>one to six columns of numbers</li>
+          <li>optionally a category, such as the day’s weather</li>
+        </ul>
+        <p>No CSV at hand? Try <a href="sample-shop-sales.csv" download>sample-shop-sales.csv</a> — two years of a made-up shop’s daily sales.</p>
+      </aside>
+    </div>
+  </article>
+
+  <h2 class="sec">How to read it</h2>
+  <ol class="how">
+    <li><b>Pick a view</b><span>Over time, Through the year, or Year by year — the dropdown at the top left.</span></li>
+    <li><b>Pick some days</b><span>Double-click a chart, then drag across it. Every chart, in every view, shows those days dark.</span></li>
+    <li><b>Bring your table</b><span>Use your data… guesses which column is which and checks it, then makes the page from it. Back returns to Seattle.</span></li>
+  </ol>
+</main>
+
+<footer class="wrap">
+  <p>Data: NOAA daily records for Seattle (public domain), as published in vega-datasets.</p>
+  <p>Made with rx-graphic. The page you make from your own table stays in your browser tab.</p>
+</footer>
+
+<script>
+(() => {
+  const img = document.getElementById('shot'), tabs = [...document.querySelectorAll('.tabs [role=tab]')]
+  const pick = b => { for (const t of tabs) t.setAttribute('aria-selected', String(t === b)); img.src = b.dataset.img; img.alt = b.dataset.alt }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b))
+    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus() } })
+  })
+  for (const t of tabs.slice(1)) { const p = new Image(); p.src = t.dataset.img }
+})()
+</script>
+</body>
+</html>
