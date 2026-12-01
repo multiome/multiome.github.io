@@ -6,7 +6,7 @@
 <title>Apps for data</title>
 <meta name="description" content="Interactive pages made from a table — explore the example, then bring your own CSV. It is made again in your browser; nothing is uploaded.">
 <meta property="og:title" content="Apps for data">
-<meta property="og:description" content="Seattle weather, 2012–2015: over time, through the year, year by year — and the same page from your own dated table.">
+<meta property="og:description" content="Seattle weather, 2012–2015, and Palmer penguins by species — and the same pages from your own table.">
 <meta property="og:image" content="img/year-by-year.webp">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M7 23V15M13 23V9M19 23V13M25 23V6' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
 <style>
@@ -37,7 +37,7 @@ h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -.02e
 
 .app { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; margin: 12px 0 40px; }
 .shot { position: relative; background: #fff; border-bottom: 1px solid var(--line); }
-.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1125 / 895; object-fit: cover; object-position: top left; }
+.shot img { display: block; width: 100%; height: auto; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 14px 20px 0; }
 .tabs button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--accent-soft); border-color: transparent; color: var(--ink); font-weight: 600; }
@@ -89,7 +89,7 @@ footer p { margin: 0 0 6px; }
       <button role="tab" aria-selected="false" data-img="img/year-by-year.webp" data-alt="Year by year: heat maps of month by year, each year's highs as a line, the kinds of days by year">Year by year</button>
     </div>
     <a class="shot" href="seattle-weather/" style="display:block;margin-top:14px">
-      <img id="shot" src="img/over-time.webp" width="1125" height="895" alt="Over time: daily rain, highs, lows and wind on a time axis, 2012 to 2015">
+      <img class="pic" src="img/over-time.webp" width="1125" height="895" alt="Over time: daily rain, highs, lows and wind on a time axis, 2012 to 2015">
     </a>
     <div class="body">
       <div>
@@ -111,28 +111,60 @@ footer p { margin: 0 0 6px; }
     </div>
   </article>
 
-  <h2 class="sec">How to read it</h2>
+  <h2 class="sec">Measurements by group</h2>
+  <article class="app">
+    <div class="tabs" role="tablist" aria-label="The app's measures">
+      <button role="tab" aria-selected="true" data-img="img/penguins-bill-length.webp" data-alt="Bill length by species: box plots, a histogram, the species' numbers, a scatter against bill depth, the split by sex and what differs">Bill length</button>
+      <button role="tab" aria-selected="false" data-img="img/penguins-flipper-length.webp" data-alt="Flipper length by species: box plots, a histogram, the species' numbers and what differs">Flipper length</button>
+      <button role="tab" aria-selected="false" data-img="img/penguins-body-mass.webp" data-alt="Body mass by species: box plots, a histogram, the species' numbers and what differs">Body mass</button>
+    </div>
+    <a class="shot" href="palmer-penguins/" style="display:block;margin-top:14px">
+      <img class="pic" src="img/penguins-bill-length.webp" width="1125" height="760" loading="lazy" alt="Bill length by species: box plots, a histogram, the species' numbers, a scatter against bill depth, the split by sex and what differs">
+    </a>
+    <div class="body">
+      <div>
+        <h2>Palmer penguins by species</h2>
+        <p>Bills, flippers and body mass of 342 penguins from three species on the Palmer Archipelago, Antarctica. For each measure: how the species compare, how it spreads, each species’ numbers, the split by sex, and a sentence saying what differs — with the tests behind it.</p>
+        <ul class="facts"><li><b>342</b> birds</li><li><b>3</b> species</li><li><b>4</b> measures</li><li><b>2.3 MB</b>, works offline once loaded</li></ul>
+        <a class="btn" href="palmer-penguins/">Open the app <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="yours">
+        <h3>Use your own data</h3>
+        <p>In the app, press <b>Use your data…</b> and drop a CSV with:</p>
+        <ul>
+          <li>a column of groups — 2 to 25 of them, such as species, treatment or dose</li>
+          <li>one to six columns of numbers measured on each row</li>
+          <li>optionally a second grouping of 2 to 4 values, such as sex</li>
+        </ul>
+        <p>No CSV at hand? Try <a href="sample-toothgrowth.csv" download>sample-toothgrowth.csv</a> — guinea pigs’ tooth growth by vitamin C dose.</p>
+      </aside>
+    </div>
+  </article>
+
+  <h2 class="sec">How to read them</h2>
   <ol class="how">
-    <li><b>Pick a view</b><span>Over time, Through the year, or Year by year — the dropdown at the top left.</span></li>
-    <li><b>Pick some days</b><span>Double-click a chart, then drag across it. Every chart, in every view, shows those days dark.</span></li>
-    <li><b>Bring your table</b><span>Use your data… guesses which column is which and checks it, then makes the page from it. Back returns to Seattle.</span></li>
+    <li><b>Pick a view</b><span>The dropdown at the top left: a view of the weather, or a measure of the penguins.</span></li>
+    <li><b>Pick some rows</b><span>Double-click a chart, then drag across it. Every other chart shows the rows you picked dark.</span></li>
+    <li><b>Bring your table</b><span>Use your data… guesses which column is which and checks it, then makes the page from it. Back returns to the example.</span></li>
   </ol>
 </main>
 
 <footer class="wrap">
-  <p>Data: NOAA daily records for Seattle (public domain), as published in vega-datasets.</p>
+  <p>Data: NOAA daily records for Seattle (public domain), as published in vega-datasets · Palmer penguins (Horst, Hill &amp; Gorman 2020; Gorman, Williams &amp; Fraser 2014), CC0 · ToothGrowth (Crampton 1947), from R’s datasets.</p>
   <p>Made with rx-graphic. The page you make from your own table stays in your browser tab.</p>
 </footer>
 
 <script>
 (() => {
-  const img = document.getElementById('shot'), tabs = [...document.querySelectorAll('.tabs [role=tab]')]
-  const pick = b => { for (const t of tabs) t.setAttribute('aria-selected', String(t === b)); img.src = b.dataset.img; img.alt = b.dataset.alt }
-  tabs.forEach((b, i) => {
-    b.addEventListener('click', () => pick(b))
-    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus() } })
-  })
-  for (const t of tabs.slice(1)) { const p = new Image(); p.src = t.dataset.img }
+  for (const card of document.querySelectorAll('.app')) {
+    const img = card.querySelector('.pic'), tabs = [...card.querySelectorAll('.tabs [role=tab]')]
+    const pick = b => { for (const t of tabs) t.setAttribute('aria-selected', String(t === b)); img.src = b.dataset.img; img.alt = b.dataset.alt }
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => pick(b))
+      b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus() } })
+    })
+    for (const t of tabs.slice(1)) { const p = new Image(); p.src = t.dataset.img }
+  }
 })()
 </script>
 </body>
