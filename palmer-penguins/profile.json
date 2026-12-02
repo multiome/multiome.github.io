@@ -48,6 +48,7 @@
     "data/layer-switch",
     "data/app-starter",
     "data/app-for-data",
+    "data/prepare-table",
     "data/plot",
     "data/charts",
     "data/dotplot",
@@ -67,6 +68,7 @@
     "data/gene-wall",
     "data/cube",
     "data/app-starter",
-    "data/app-for-data"
+    "data/app-for-data",
+    "data/prepare-table"
   ]
 }
